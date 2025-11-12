@@ -1,14 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth, API_URL } from '../contexts/AuthContext';
-import { Navigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const HomeView = () => {
-  const { user, token } = useAuth();
+  const { user, token, logout } = useAuth();
 
   const [myRecipes, setMyRecipes] = useState([]);
   const [savedRecipes, setSavedRecipes] = useState([]);
   const [following, setFollowing] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  }
 
 //   I eventually had to use AI help for this.  I kept getting an error with my saved recipes fetch even though my route was the same as what it is now and my recipes, which had the same route were pulling.
 //  The only difference was that I was missing the promise
@@ -68,8 +74,8 @@ const HomeView = () => {
     <div>
         <h2>Welcome back, {user.first_name}</h2>
         
-
-        <button onClick={() => Navigate('/submit')}>Submit a New Recipe</button>
+        <button onClick={handleLogout}>Logout</button>
+        <button onClick={() => navigate('/submit')}>Submit a New Recipe</button>
 
       <h3>My Recipes</h3>
       {myRecipes.length === 0 ? (

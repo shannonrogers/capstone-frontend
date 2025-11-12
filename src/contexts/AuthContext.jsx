@@ -40,10 +40,18 @@ export const AuthProvider = ({ children }) => {
         return true
     };
 
+    const logout = () => {
+    setUser(null);
+    setToken(null);
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    };
+
     const value = {
         token,
         user,
-        login
+        login,
+        logout
     }
 
 
