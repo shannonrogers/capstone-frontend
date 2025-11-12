@@ -4,6 +4,8 @@ import NavBar from "./components/NavBar"
 import LoginView from "./Views/LoginView"
 import CreateAccountView from "./Views/CreateAccountView"
 import HomeView from "./Views/HomeView"
+import SubmitView from "./Views/SubmitView"
+import RecipeSearchView from "./Views/RecipeSearchView"
 
 
 
@@ -17,7 +19,9 @@ function App() {
           <Route path='/' element={<LoginView/>} />
           <Route path='/register' element={<CreateAccountView />} />
           <Route path='/home' element={<HomeView />} />
-        
+          <Route path='/submit' element={<SubmitView />} /> 
+          <Route path='/search' element={<RecipeSearchView />} />
+          
         </Routes>
       </BrowserRouter>
   
