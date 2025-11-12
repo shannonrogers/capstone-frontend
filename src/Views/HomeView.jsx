@@ -44,7 +44,7 @@ const HomeView = () => {
     const fetchFollowing = async () => {
       try {
         // Fetch following users for the logged-in user
-        const res = await fetch(`${API_URL}/following`, {
+        const res = await fetch(`${API_URL}/users/following`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (!res.ok) throw new Error('Failed to fetch following users');
@@ -82,7 +82,7 @@ const HomeView = () => {
       {following.length === 0 ? (
         <p>No following users found.</p>
       ) : (
-        following.map(u => <div key={u.id}>{u.name}</div>)
+        following.map(u => <div key={u.id}>{u.first_name}</div>)
       )}
     </div>
   );
