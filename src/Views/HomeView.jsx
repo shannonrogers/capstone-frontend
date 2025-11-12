@@ -1,65 +1,70 @@
-import React from 'react'
-import { useEffect, useState } from 'react';
-import { API_URL } from '../contexts/AuthContext';
-import { useAuth } from '../contexts/AuthContext';
+import React, { useEffect, useState } from 'react';
+import { useAuth, API_URL } from '../contexts/AuthContext';
 
 const HomeView = () => {
+  const { user, token } = useAuth();
 
-    const [myrecipes, setMyRecipes] = useState([]);
-    const [savedRecipes, setSavedRecipes] = useState([]);
-    const [following, setFollowing] = useState([]);
-    const [profile, setProfile] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const { user } = useAuth();
+  const [myRecipes, setMyRecipes] = useState([]);
+  const [savedRecipes, setSavedRecipes] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const fetchRecipes = async() => {
-            const response = await fetch(`${API_URL}/recipes/user/${user.id}`, {
-                headers: {
-                    Authorization: `Bearer ${user.token}`,
-                    "Content-Type": "application/json"
-                }
-            });
+//   I eventually had to use AI help for this.  my original formatting didn't include a promise
+  useEffect(() => {
+    if (!user || !token) return; // Ensure user is logged in
 
-            if(!response.ok) {
-                // Handle error
-                console.error("Failed to fetch recipes");
-                return;
-            }   
+    const fetchRecipes = async () => {
+      try {
+        // Fetch logged-in user's own recipes
+        const res = await fetch(`${API_URL}/recipes/user/${user.id}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('Failed to fetch recipes');
+        const data = await res.json();
+        setMyRecipes(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
 
-            const recipedata = await response.json();
-            console.log(recipedata)
-            setMyRecipes(recipedata);
-        };
+    const fetchSavedRecipes = async () => {
+      try {
+        // Fetch saved recipes for the logged-in user
+        const res = await fetch(`${API_URL}/saved-recipes`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('Failed to fetch saved recipes');
+        const data = await res.json();
+        setSavedRecipes(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
 
-        fetchRecipes();
+    setLoading(true);
+    Promise.all([fetchRecipes(), fetchSavedRecipes()]).finally(() => setLoading(false));
 
-        const fetchSavedRecipes = async () => {
-            const response = await fetch(`${API_URL}/saved-recipes`, {
-                headers: {
-                    Authorization: `Bearer ${user.token}`,
-                    "Content-Type": "application/json"
-                }
-            });
+  }, [user, token]);
 
-            if(!response.ok) {
-                // Handle error
-                console.error("Failed to fetch saved recipes");
-                return;
-            }
-
-            const savedData = await response.json();
-            setSavedRecipes(savedData);
-        };
-
-        fetchSavedRecipes();
-
-    }, []);
- 
+  if (loading) return <div>Loading...</div>;
 
   return (
-    <div>homeview</div>
-  )
-}
+    <div>
+      <h2>My Recipes</h2>
+      {myRecipes.length === 0 ? (
+        <p>No recipes found.</p>
+      ) : (
+        myRecipes.map(r => <div key={r.id}>{r.name}</div>)
+      )}
 
-export default HomeView
+      <h2>Saved Recipes</h2>
+      {savedRecipes.length === 0 ? (
+        <p>No saved recipes found.</p>
+      ) : (
+        savedRecipes.map(r => <div key={r.id}>{r.name}</div>)
+      )}
+    </div>
+  );
+};
+
+export default HomeView;
+
