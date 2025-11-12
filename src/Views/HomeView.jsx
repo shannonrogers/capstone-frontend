@@ -6,6 +6,7 @@ const HomeView = () => {
 
   const [myRecipes, setMyRecipes] = useState([]);
   const [savedRecipes, setSavedRecipes] = useState([]);
+  const [following, setFollowing] = useState([]);
   const [loading, setLoading] = useState(true);
 
 //   I eventually had to use AI help for this.  my original formatting didn't include a promise
@@ -40,8 +41,22 @@ const HomeView = () => {
       }
     };
 
+    const fetchFollowing = async () => {
+      try {
+        // Fetch following users for the logged-in user
+        const res = await fetch(`${API_URL}/following`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('Failed to fetch following users');
+        const data = await res.json();
+        setFollowing(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
     setLoading(true);
-    Promise.all([fetchRecipes(), fetchSavedRecipes()]).finally(() => setLoading(false));
+    Promise.all([fetchRecipes(), fetchSavedRecipes(), fetchFollowing()]).finally(() => setLoading(false));
 
   }, [user, token]);
 
@@ -61,6 +76,13 @@ const HomeView = () => {
         <p>No saved recipes found.</p>
       ) : (
         savedRecipes.map(r => <div key={r.id}>{r.name}</div>)
+      )}
+
+      <h2>Following</h2>
+      {following.length === 0 ? (
+        <p>No following users found.</p>
+      ) : (
+        following.map(u => <div key={u.id}>{u.name}</div>)
       )}
     </div>
   );
