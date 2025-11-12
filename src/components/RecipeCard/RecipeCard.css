@@ -1,0 +1,23 @@
+
+.recipe-card {
+    flex: auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px;
+  max-width: 300px;
+  box-shadow: 2px 2px 12px rgba(0,0,0,0.1);
+}
+
+.recipe-card img {
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.recipe-card h3 {
+  margin-top: 0;
+}
+
+.recipe-card p {
+  margin: 4px 0;
+}
