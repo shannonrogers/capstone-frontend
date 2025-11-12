@@ -35,7 +35,7 @@ const CreateAccountView = () => {
     if (response.ok) {
         setMessage('Account created successfully!')
         setFormData({ first_name: '', last_name: '', email: '', password: '' })
-        navigate('/')
+        navigate('/home')
       } else {
         setMessage(data.error || 'Something went wrong.')
       }

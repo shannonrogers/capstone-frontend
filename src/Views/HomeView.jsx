@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth, API_URL } from '../contexts/AuthContext';
+import { Navigate } from 'react-router-dom';
 
 const HomeView = () => {
   const { user, token } = useAuth();
@@ -9,7 +10,8 @@ const HomeView = () => {
   const [following, setFollowing] = useState([]);
   const [loading, setLoading] = useState(true);
 
-//   I eventually had to use AI help for this.  my original formatting didn't include a promise
+//   I eventually had to use AI help for this.  I kept getting an error with my saved recipes fetch even though my route was the same as what it is now and my recipes, which had the same route were pulling.
+//  The only difference was that I was missing the promise
   useEffect(() => {
     if (!user || !token) return; // Ensure user is logged in
 
@@ -64,21 +66,26 @@ const HomeView = () => {
 
   return (
     <div>
-      <h2>My Recipes</h2>
+        <h2>Welcome back, {user.first_name}</h2>
+        
+
+        <button onClick={() => Navigate('/submit')}>Submit a New Recipe</button>
+
+      <h3>My Recipes</h3>
       {myRecipes.length === 0 ? (
         <p>No recipes found.</p>
       ) : (
         myRecipes.map(r => <div key={r.id}>{r.name}</div>)
       )}
 
-      <h2>Saved Recipes</h2>
+      <h3>Saved Recipes</h3>
       {savedRecipes.length === 0 ? (
         <p>No saved recipes found.</p>
       ) : (
         savedRecipes.map(r => <div key={r.id}>{r.name}</div>)
       )}
 
-      <h2>Following</h2>
+      <h3>Following</h3>
       {following.length === 0 ? (
         <p>No following users found.</p>
       ) : (
