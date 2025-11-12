@@ -9,12 +9,19 @@ const HomeView = () => {
   const [savedRecipes, setSavedRecipes] = useState([]);
   const [following, setFollowing] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
     navigate('/');
   }
+
+  const handleSearch = () => {
+    if (query.trim() !== '') {
+      navigate(`/search?query=${encodeURIComponent(query)}`);
+    }
+  };
 
 //   I eventually had to use AI help for this.  I kept getting an error with my saved recipes fetch even though my route was the same as what it is now and my recipes, which had the same route were pulling.
 //  The only difference was that I was missing the promise
@@ -76,6 +83,8 @@ const HomeView = () => {
         
         <button onClick={handleLogout}>Logout</button>
         <button onClick={() => navigate('/submit')}>Submit a New Recipe</button>
+        <input type="text" placeholder='Search Recipes' value={query} onChange={e => setQuery(e.target.value)} />
+        <button onClick={handleSearch}>Go!</button>
 
       <h3>My Recipes</h3>
       {myRecipes.length === 0 ? (
