@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
-import {API_URL} from '../contexts/AuthContext'
+import { API_URL } from '../contexts/AuthContext';
 
-
-//creating all states
 const SubmitView = () => {
   const [recipeTitle, setRecipeTitle] = useState('');
-  const [description, setDescription] = useState('');
   const [servings, setServings] = useState('');
   const [cuisine, setCuisine] = useState('');
   const [ingredients, setIngredients] = useState([{ name: '', quantity: '', unit: '' }]);
   const [instructions, setInstructions] = useState('');
+  const [notes, setNotes] = useState('');
   const [image, setImage] = useState(null);
+  const [message, setMessage] = useState('');
   const [submittedRecipe, setSubmittedRecipe] = useState(null);
 
-
-  // Handle ingredient changes
-  //field tells what field to change ie. name, quantity, unit
+  // --- Ingredient handlers ---
   const handleIngredientChange = (index, field, value) => {
     const newIngredients = [...ingredients];
-    //changes the field in that index spot to the input value
     newIngredients[index][field] = value;
     setIngredients(newIngredients);
   };
@@ -28,44 +24,64 @@ const SubmitView = () => {
   };
 
   const handleRemoveIngredient = (index) => {
-    // because we are filtering only for the index, you include an underscore in the element's place
     const newIngredients = ingredients.filter((_, i) => i !== index);
     setIngredients(newIngredients);
   };
 
   const handleImageChange = (event) => {
-    //the index zero is to grab only the first file if multiple are uploaded
     const file = event.target.files[0];
     if (file) setImage(file);
   };
 
-
-  
+  // --- Submit handler ---
   const handleSubmit = async (event) => {
     event.preventDefault();
-   
 
-      const recipeData = {
-        recipeTitle,
-        description,
-        servings,
-        cuisine,
-        ingredients,
-        instructions,
-        image,
-      };
+    // Convert ingredients array into a text string for backend
+    const ingredientsText = ingredients
+      .map((i) => `${i.quantity} ${i.unit} ${i.name}`)
+      .join(', ');
 
-      setSubmittedRecipe(recipeData);
+    const formData = new FormData();
+    formData.append('name', recipeTitle);
+    formData.append('servings', servings);
+    formData.append('cuisine', cuisine);
+    formData.append('ingredients', ingredientsText);
+    formData.append('instructions', instructions);
+    formData.append('notes', notes);
+    if (image) formData.append('image', image);
 
-      // Reset form
+    try {
+      const token = localStorage.getItem('token'); // assuming JWT saved here
+      const response = await fetch(`${API_URL}/recipes`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData, // must NOT include Content-Type manually
+      });
+
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error || 'Recipe submission failed');
+      }
+
+      const data = await response.json();
+      setSubmittedRecipe(data);
+      setMessage('Recipe submitted successfully!');
+
+    //   Reset form fields
       setRecipeTitle('');
-      setDescription('');
       setServings('');
       setCuisine('');
       setIngredients([{ name: '', quantity: '', unit: '' }]);
       setInstructions('');
+      setNotes('');
       setImage(null);
- 
+    } catch (error) {
+      console.error(error);
+      setMessage(error.message);
+    }
   };
 
   return (
@@ -82,29 +98,20 @@ const SubmitView = () => {
         />
 
         <input
-          type="text"
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          required
-        />
-
-        <input
           type="number"
           placeholder="Servings"
           min={1}
           max={20}
           value={servings}
           onChange={(e) => setServings(e.target.value)}
-          required
+        //   required
         />
-
 
         <label>Cuisine:</label>
         <select
           value={cuisine}
           onChange={(e) => setCuisine(e.target.value)}
-          required
+        //   required
         >
           <option value="">-- Select --</option>
           <option value="American">American</option>
@@ -151,7 +158,6 @@ const SubmitView = () => {
               <option value="ounces">Ounces</option>
               <option value="pieces">Pieces</option>
             </select>
-            {/* creates remove button if more than one ingredient */}
             {ingredients.length > 1 && (
               <button
                 type="button"
@@ -175,13 +181,16 @@ const SubmitView = () => {
           required
         />
 
-        <h3>Add Image</h3>
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handleImageChange}
-          
+        <h3>Notes</h3>
+        <textarea
+          placeholder="Optional notes, tips, or substitutions..."
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          rows={3}
         />
+
+        <h3>Add Image</h3>
+        <input type="file" accept="image/*" onChange={handleImageChange} />
         {image && (
           <img
             src={URL.createObjectURL(image)}
@@ -195,31 +204,24 @@ const SubmitView = () => {
         <button type="submit">Submit Recipe</button>
       </form>
 
+      {message && <p>{message}</p>}
+
       {submittedRecipe && (
-         <div className="recipe-card">
-          <h3>Recipe Submitted Successfully!</h3>
-          <h4>{submittedRecipe.recipeTitle}</h4>
-            {submittedRecipe.image && (
+        <div className="recipe-card">
+          <h3>{submittedRecipe.name}</h3>
+          {submittedRecipe.image_mimetype && (
             <img
-              src={URL.createObjectURL(submittedRecipe.image)}
+              src={`${API_URL}/recipes/${submittedRecipe.id}/image`}
               alt="Recipe"
               width="200"
               height="200"
             />
           )}
-          <p><strong>Description:</strong> {submittedRecipe.description}</p>
           <p><strong>Servings:</strong> {submittedRecipe.servings}</p>
           <p><strong>Cuisine:</strong> {submittedRecipe.cuisine}</p>
-          <p><strong>Ingredients:</strong></p>
-          <ul>
-            {submittedRecipe.ingredients.map((ingredient, idx) => (
-              <li key={idx}>
-                {ingredient.quantity} {ingredient.unit} {ingredient.name}
-              </li>
-            ))}
-          </ul>
+          <p><strong>Ingredients:</strong> {submittedRecipe.ingredients}</p>
           <p><strong>Instructions:</strong> {submittedRecipe.instructions}</p>
-        
+          {submittedRecipe.notes && <p><strong>Notes:</strong> {submittedRecipe.notes}</p>}
         </div>
       )}
     </div>
