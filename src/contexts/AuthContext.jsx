@@ -12,8 +12,8 @@ export const useAuth = () => {
 export const API_URL = 'http://127.0.0.1:5000';
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : null)
-    const [token, setToken] = useState(localStorage.getItem('token') || null)
+    const [user, setUser] = useState(localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : 'null')
+    const [token, setToken] = useState(localStorage.getItem('token') || 'null')
 
 
     const login = async (email, password) => {
@@ -30,6 +30,7 @@ export const AuthProvider = ({ children }) => {
 
         if (!response.ok) {
             console.error("Login failed");
+            
         }
 
         const data = await response.json();

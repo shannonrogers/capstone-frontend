@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { API_URL } from '../contexts/AuthContext';
+import { API_URL, useAuth } from '../contexts/AuthContext';
 
 const SubmitView = () => {
   const [recipeTitle, setRecipeTitle] = useState('');
@@ -11,6 +11,7 @@ const SubmitView = () => {
   const [image, setImage] = useState(null);
   const [message, setMessage] = useState('');
   const [submittedRecipe, setSubmittedRecipe] = useState(null);
+  const { token } = useAuth();
 
   // --- Ingredient handlers ---
   const handleIngredientChange = (index, field, value) => {
@@ -37,28 +38,28 @@ const SubmitView = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Convert ingredients array into a text string for backend
-    const ingredientsText = ingredients
-      .map((i) => `${i.quantity} ${i.unit} ${i.name}`)
-      .join(', ');
+    // Convert ingredients array into JSON string for backend
+    const ingredientsData = JSON.stringify(ingredients);
 
     const formData = new FormData();
     formData.append('name', recipeTitle);
-    formData.append('servings', servings);
+    formData.append('servings', servings ? Number(servings) : '');
     formData.append('cuisine', cuisine);
-    formData.append('ingredients', ingredientsText);
+    formData.append('ingredients', ingredientsData);
     formData.append('instructions', instructions);
     formData.append('notes', notes);
-    if (image) formData.append('image', image);
+
+    if (image) {
+      formData.append('image', image); // <-- image added to FormData
+    }
 
     try {
-      const token = localStorage.getItem('token'); // assuming JWT saved here
       const response = await fetch(`${API_URL}/recipes`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
         },
-        body: formData, // must NOT include Content-Type manually
+        body: formData,
       });
 
       if (!response.ok) {
@@ -70,7 +71,7 @@ const SubmitView = () => {
       setSubmittedRecipe(data);
       setMessage('Recipe submitted successfully!');
 
-    //   Reset form fields
+      // Reset form fields
       setRecipeTitle('');
       setServings('');
       setCuisine('');
@@ -104,15 +105,11 @@ const SubmitView = () => {
           max={20}
           value={servings}
           onChange={(e) => setServings(e.target.value)}
-        //   required
+          required
         />
 
         <label>Cuisine:</label>
-        <select
-          value={cuisine}
-          onChange={(e) => setCuisine(e.target.value)}
-        //   required
-        >
+        <select value={cuisine} onChange={(e) => setCuisine(e.target.value)}>
           <option value="">-- Select --</option>
           <option value="American">American</option>
           <option value="Italian">Italian</option>
@@ -129,25 +126,19 @@ const SubmitView = () => {
               type="text"
               placeholder="Ingredient"
               value={ingredient.name}
-              onChange={(e) =>
-                handleIngredientChange(index, 'name', e.target.value)
-              }
+              onChange={(e) => handleIngredientChange(index, 'name', e.target.value)}
               required
             />
             <input
               type="number"
               placeholder="Quantity"
               value={ingredient.quantity}
-              onChange={(e) =>
-                handleIngredientChange(index, 'quantity', e.target.value)
-              }
+              onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value)}
               required
             />
             <select
               value={ingredient.unit}
-              onChange={(e) =>
-                handleIngredientChange(index, 'unit', e.target.value)
-              }
+              onChange={(e) => handleIngredientChange(index, 'unit', e.target.value)}
               required
             >
               <option value="">-- Unit --</option>
@@ -159,18 +150,13 @@ const SubmitView = () => {
               <option value="pieces">Pieces</option>
             </select>
             {ingredients.length > 1 && (
-              <button
-                type="button"
-                onClick={() => handleRemoveIngredient(index)}
-              >
+              <button type="button" onClick={() => handleRemoveIngredient(index)}>
                 Remove
               </button>
             )}
           </div>
         ))}
-        <button type="button" onClick={handleAddIngredient}>
-          Add Ingredient
-        </button>
+        <button type="button" onClick={handleAddIngredient}>Add Ingredient</button>
 
         <h3>Instructions</h3>
         <textarea
@@ -191,14 +177,7 @@ const SubmitView = () => {
 
         <h3>Add Image</h3>
         <input type="file" accept="image/*" onChange={handleImageChange} />
-        {image && (
-          <img
-            src={URL.createObjectURL(image)}
-            alt="Preview"
-            width="200"
-            height="200"
-          />
-        )}
+        {image && <img src={URL.createObjectURL(image)} alt="Preview" width="200" height="200" />}
 
         <br />
         <button type="submit">Submit Recipe</button>
