@@ -8,6 +8,7 @@ import SubmitView from "./Views/SubmitView"
 import RecipeSearchView from "./Views/RecipeSearchView"
 import RecipeDetailView from "./Views/RecipeDetailView"
 import EditView from "./Views/EditView"
+import ProfileView from "./Views/ProfileView"
 
 
 
@@ -25,6 +26,7 @@ function App() {
           <Route path='/search' element={<RecipeSearchView />} />
           <Route path='/recipes/:id' element={<RecipeDetailView />} />
           <Route path='/edit/:id' element={<EditView />} />
+          <Route path='/profile' element={<ProfileView />} />
 
         </Routes>
       </BrowserRouter>

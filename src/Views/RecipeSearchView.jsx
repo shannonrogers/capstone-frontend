@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import {API_URL} from '../contexts/AuthContext'
+import { API_URL } from '../contexts/AuthContext'
 
 const RecipeSearchView = () => {
   const [query, setQuery] = useState('')
@@ -20,19 +20,18 @@ const RecipeSearchView = () => {
     setMealDbRecipes([])
 
     try {
-      // 🔹 Search your Flask backend
+      // Search your Flask backend
       const localResponse = await fetch(
         `${API_URL}/recipes/search?query=${encodeURIComponent(query)}`
       )
       const localData = await localResponse.json()
 
-      // 🔹 Search the MealDB API
+      // Search the MealDB API
       const mealDbResponse = await fetch(
         `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`
       )
       const mealDbData = await mealDbResponse.json()
 
-      // 🔹 Handle results
       const mealResults = mealDbData.meals || []
       const localResults = localResponse.ok ? localData : []
 
@@ -72,9 +71,10 @@ const RecipeSearchView = () => {
           <h4>Your Recipes</h4>
           <ul>
             {localRecipes.map((recipe) => (
-              <li key={`${recipe.id}`}>
-                <strong><a href={`/recipes/${recipe.id}`}>{recipe.name}</a></strong>
-                {recipe.description && <p>{recipe.description}</p>}
+              <li key={`local-${recipe.id}`}>
+                <strong>
+                  <a href={`/recipes/${recipe.id}?source=local`}>{recipe.name}</a>
+                </strong>
               </li>
             ))}
           </ul>
@@ -87,8 +87,10 @@ const RecipeSearchView = () => {
           <h4>MealDB Recipes</h4>
           <ul>
             {mealDbRecipes.map((meal) => (
-              <li key={`${meal.idMeal}`}>
-                <strong><a href={`/recipes/${meal.idMeal}`}>{meal.strMeal}</a></strong>
+              <li key={`mealdb-${meal.idMeal}`}>
+                <strong>
+                  <a href={`/recipes/${meal.idMeal}?source=mealdb`}>{meal.strMeal}</a>
+                </strong>
               </li>
             ))}
           </ul>

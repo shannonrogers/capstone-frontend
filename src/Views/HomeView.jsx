@@ -18,12 +18,7 @@ const HomeView = () => {
     navigate('/');
   }
 
-  const handleSearch = () => {
-    if (query.trim() !== '') {
-      navigate(`/search?query=${encodeURIComponent(query)}`);
-    }
-  };
-
+ 
 //   I eventually had to use AI help for this.  I kept getting an error with my saved recipes fetch even though my route was the same as what it is now and my recipes, which had the same path, were pulling.
 //  The only difference I notice, aside from AI writing, is that I was missing the promise
   useEffect(() => {
@@ -84,8 +79,8 @@ const HomeView = () => {
         
         <button onClick={handleLogout}>Logout</button>
         <button onClick={() => navigate('/submit')}>Submit a New Recipe</button>
-        <input type="text" placeholder='Search Recipes' value={query} onChange={e => setQuery(e.target.value)} />
-        <button onClick={handleSearch}>Go!</button>
+        <button onClick={() => navigate('/search')}>Search Recipes</button>
+        <button onClick={() => navigate('/profile')}>Update/Delete Profile</button>
 
       <h3>Following</h3>
       {following.length === 0 ? (
@@ -98,15 +93,16 @@ const HomeView = () => {
       {myRecipes.length === 0 ? (
         <p>No recipes found.</p>
       ) : (
-        myRecipes.map((recipe) => <RecipeCard key={recipe.id} recipe={recipe} />)
+        myRecipes.map((recipe) => <RecipeCard key={`local-${recipe.id}`} recipe={recipe} />)
       )}
 
       <h3>Saved Recipes</h3>
       {savedRecipes.length === 0 ? (
         <p>No saved recipes found.</p>
       ) : (
-        savedRecipes.map((recipe) => <RecipeCard key={recipe.id} recipe={recipe} />)
+        savedRecipes.map((recipe) => <RecipeCard key={`saved-${recipe.id}`} recipe={recipe} />)
       )}
+      
 
       
     </div>
