@@ -135,8 +135,13 @@ const RecipeDetailView = () => {
     <div className="recipe-detail">
       <h2>{recipe.name || recipe.strMeal}</h2>
 
-      {recipe.image ? (
-        <img src={recipe.image} alt={recipe.name} className="recipe-image" />
+       {recipe.image && recipe.image_mimetype ? (
+    <img
+      src={`${API_URL}/recipes/${recipe.id}/image`}
+      alt={recipe.name || recipe.strMeal}
+      width="200"
+      height="200"
+    />
       ) : recipe.strMealThumb ? (
         <img src={recipe.strMealThumb} alt={recipe.strMeal} className="recipe-image" />
       ) : null}

@@ -63,6 +63,7 @@ const UserProfileView = () => {
   };
 
   const handleDelete = async () => {
+    if (!window.confirm('Are you sure you want to delete this profile?')) return;
     try {
       const response = await fetch(`${API_URL}/users`, {
         method: 'DELETE',
