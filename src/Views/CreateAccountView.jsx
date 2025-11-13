@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import {API_URL} from '../contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
+import '../components/styles/CreateAccountView.css'
 
 
 const CreateAccountView = () => {
@@ -46,47 +47,52 @@ const CreateAccountView = () => {
   }
 
   return (
-    <div>
-      <h3>Create an Account</h3>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="first_name"
-          placeholder="First Name"
-          value={formData.first_name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="last_name"
-          placeholder="Last Name"
-          value={formData.last_name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
-        <button type="submit">Create Account</button>
-      </form>
+  <div className="register-view">
+    <h3 className="register-title">Create an Account</h3>
 
-      {message && <p>{message}</p>}
-    </div>
-  )
+    <form onSubmit={handleSubmit} className="register-form">
+      <input
+        type="text"
+        name="first_name"
+        placeholder="First Name"
+        value={formData.first_name}
+        onChange={handleChange}
+        required
+        className="form-input"
+      />
+      <input
+        type="text"
+        name="last_name"
+        placeholder="Last Name"
+        value={formData.last_name}
+        onChange={handleChange}
+        required
+        className="form-input"
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        value={formData.email}
+        onChange={handleChange}
+        required
+        className="form-input"
+      />
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        value={formData.password}
+        onChange={handleChange}
+        required
+        className="form-input"
+      />
+      <button type="submit" className="submit-button">Create Account</button>
+    </form>
+
+    {message && <p className="form-message">{message}</p>}
+  </div>
+);
 }
 
-export default CreateAccountView
+export default CreateAccountView;

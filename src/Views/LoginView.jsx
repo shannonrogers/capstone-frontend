@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { Link, useNavigate } from 'react-router-dom'
+import '../components/styles/loginview.css'
 
 const LoginView = () => {
   const [email, setEmail] = useState('')
@@ -23,38 +24,45 @@ const LoginView = () => {
     }
   }
 
-  return (
-    <div>
-      <h1>Welcome to What's Cookin!</h1>
-      <h3>Login</h3>
+ return (
+  <div className="login-view">
+    <h1 className="login-title">Welcome to What's Cookin!</h1>
+    <h3 className="login-subtitle">Login</h3>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="email"
-          name="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="password"
-          name="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <button type="submit">Submit</button>
+    <form onSubmit={handleSubmit} className="login-form">
+      <input
+        type="email"
+        placeholder="email"
+        name="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+        className="login-input email-input"
+      />
+      <input
+        type="password"
+        placeholder="password"
+        name="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+        className="login-input password-input"
+      />
+      <button type="submit" className="login-button submit-button">
+        Submit
+      </button>
 
-        <Link to="/register">
-          <button type="button">Create Account</button>
-        </Link>
-      </form>
+      <Link to="/register" className="register-link">
+        <button type="button" className="login-button register-button">
+          Create Account
+        </button>
+      </Link>
+    </form>
 
-      {message && <p>{message}</p>}
-    </div>
-  )
+    {message && <p className="login-message">{message}</p>}
+  </div>
+)
+
 }
 
 export default LoginView

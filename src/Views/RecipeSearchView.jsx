@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { API_URL } from '../contexts/AuthContext'
+import '../components/styles/RecipeSearchView.css'
 
 const RecipeSearchView = () => {
   const [query, setQuery] = useState('')
@@ -20,13 +21,11 @@ const RecipeSearchView = () => {
     setMealDbRecipes([])
 
     try {
-      // Search your Flask backend
       const localResponse = await fetch(
         `${API_URL}/recipes/search?query=${encodeURIComponent(query)}`
       )
       const localData = await localResponse.json()
 
-      // Search the MealDB API
       const mealDbResponse = await fetch(
         `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`
       )
@@ -50,30 +49,33 @@ const RecipeSearchView = () => {
   }
 
   return (
-    <div>
-      <h3>Search Recipes</h3>
+    <div className="search-view">
+      <h3 className="search-header">Search Recipes</h3>
 
-      <form onSubmit={handleSearch}>
+      <form onSubmit={handleSearch} className="search-form">
         <input
+          className="search-input"
           type="text"
           placeholder="Search for recipes..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button type="submit">Search</button>
+        <button type="submit" className="search-btn">Search</button>
       </form>
 
-      {message && <p>{message}</p>}
+      {message && <p className="search-message">{message}</p>}
 
       {/* Local Recipes */}
       {localRecipes.length > 0 && (
-        <div>
-          <h4>Your Recipes</h4>
-          <ul>
+        <div className="search-section">
+          <h4 className="section-title">Your Recipes</h4>
+          <ul className="results-list">
             {localRecipes.map((recipe) => (
-              <li key={`local-${recipe.id}`}>
+              <li key={`local-${recipe.id}`} className="result-item">
                 <strong>
-                  <a href={`/recipes/${recipe.id}?source=local`}>{recipe.name}</a>
+                  <a className="result-link" href={`/recipes/${recipe.id}?source=local`}>
+                    {recipe.name}
+                  </a>
                 </strong>
               </li>
             ))}
@@ -83,13 +85,15 @@ const RecipeSearchView = () => {
 
       {/* MealDB Recipes */}
       {mealDbRecipes.length > 0 && (
-        <div>
-          <h4>MealDB Recipes</h4>
-          <ul>
+        <div className="search-section">
+          <h4 className="section-title">MealDB Recipes</h4>
+          <ul className="results-list">
             {mealDbRecipes.map((meal) => (
-              <li key={`mealdb-${meal.idMeal}`}>
+              <li key={`mealdb-${meal.idMeal}`} className="result-item">
                 <strong>
-                  <a href={`/recipes/${meal.idMeal}?source=mealdb`}>{meal.strMeal}</a>
+                  <a className="result-link" href={`/recipes/${meal.idMeal}?source=mealdb`}>
+                    {meal.strMeal}
+                  </a>
                 </strong>
               </li>
             ))}

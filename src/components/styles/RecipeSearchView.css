@@ -1,0 +1,142 @@
+/* recipsearchview.css */
+
+/* Root color scheme */
+:root {
+  --color-primary: #14344c;     /* Deep navy blue */
+  --color-secondary: #83ac85fd; /* Sage green */
+  --color-neutral: #7c8ca4;     /* Cool gray-blue */
+  --color-accent: #e08278;      /* Coral-peach */
+  --color-background: #fff3e6;  /* Warm cream */
+  --color-text: #14344c;
+  --color-muted: #7c8ca4;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --transition: 0.3s ease;
+}
+
+/* Main container */
+.search-view {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background: var(--color-background);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: var(--color-text);
+  font-family: 'Arial', sans-serif;
+}
+
+/* Header */
+.search-header {
+  font-size: 2rem;
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Form */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-input {
+/* shrink base width to 200px */
+  padding: 0.3rem 0.6rem; /* smaller padding */
+  border-radius: var(--radius);
+  border: 1px solid var(--color-neutral);
+  font-size: 0.9rem; /* slightly smaller text */
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+
+.search-btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-secondary);
+  color: var(--color-background);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.2s;
+}
+
+.search-btn:hover {
+  background-color: #6da270; /* darker sage green */
+  transform: translateY(-2px);
+}
+
+/* Messages */
+.search-message {
+  text-align: center;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* Search sections */
+.search-section {
+  background: var(--color-background);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Results list */
+.results-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.result-item {
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-neutral);
+  transition: background var(--transition), transform 0.2s;
+}
+
+.result-item:hover {
+  background-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.result-link {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.result-link:hover {
+  color: var(--color-accent);
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .search-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .search-input {
+    flex: 1 1 100%;
+  }
+  
+  .search-btn {
+    width: 100%;
+  }
+}

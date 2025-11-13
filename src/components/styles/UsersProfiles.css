@@ -1,0 +1,72 @@
+/* usersview.css */
+:root {
+  --color-primary: #14344c;     /* Deep navy blue */
+  --color-secondary: #83ac85fd;   /* Sage green */
+  --color-neutral: #7c8ca4;     /* Cool gray-blue */
+  --color-accent: #e08278;      /* Coral-peach */
+  --color-background: #fff3e6;  /* Warm cream */
+  --color-text: #14344c;
+  --color-muted: #7c8ca4;
+
+/* Main container */
+.users-view {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Header section */
+.users-header h2 {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.users-header p {
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+/* Users list container */
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Grid for user cards */
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Centered text */
+.text-center {
+  text-align: center;
+}
+
+/* Muted text */
+.muted {
+  color: var(--color-muted);
+}
+
+/* Optional: style for individual user cards */
+.users-grid > div {
+  background: #fff;
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.users-grid > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}

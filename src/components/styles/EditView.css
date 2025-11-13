@@ -1,0 +1,164 @@
+/* editview.css */
+
+/* Root color scheme */
+:root {
+  --color-primary: #14344c;     /* Deep navy blue */
+  --color-secondary: #83ac85fd; /* Sage green */
+  --color-neutral: #7c8ca4;     /* Cool gray-blue */
+  --color-accent: #e08278;      /* Coral-peach */
+  --color-background: #fff3e6;  /* Warm cream */
+  --color-text: #14344c;
+  --color-muted: #7c8ca4;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --transition: 0.3s ease;
+}
+
+/* Main container */
+.edit-recipe-view {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--color-background);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: 'Arial', sans-serif;
+  color: var(--color-text);
+}
+
+/* Title */
+.edit-recipe-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+/* Current recipe card */
+.current-recipe-card {
+  background: var(--color-secondary);
+  padding: 1rem;
+  border-radius: var(--radius);
+  color: var(--color-background);
+  box-shadow: var(--shadow);
+}
+
+.current-recipe-card .section-title {
+  margin-bottom: 0.5rem;
+}
+
+.recipe-field {
+  margin: 0.3rem 0;
+}
+
+/* Form styling */
+.edit-recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-neutral);
+  font-size: 1rem;
+  width: 100%;
+  color: var(--color-text);
+}
+
+.form-select {
+  background-color: var(--color-background);
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+/* Ingredient rows */
+.ingredient-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ingredient-input,
+.ingredient-select {
+  flex: 1;
+}
+
+.add-ingredient-button,
+.remove-ingredient-button,
+.submit-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--transition), transform 0.2s;
+}
+
+.add-ingredient-button {
+  background-color: var(--color-secondary);
+  color: var(--color-background);
+}
+
+.add-ingredient-button:hover {
+  background-color: #6da270; /* darker sage green */
+}
+
+.remove-ingredient-button {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+.remove-ingredient-button:hover {
+  background-color: #c76b66; /* darker coral-peach */
+}
+
+.submit-button {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  align-self: flex-start;
+}
+
+.submit-button:hover {
+  background-color: #0f2b3f; /* darker navy */
+}
+
+/* Messages */
+.form-message {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-align: center;
+}
+
+.form-success {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Section headers */
+.section-title {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .ingredient-row {
+    flex-direction: column;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+}

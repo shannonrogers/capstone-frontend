@@ -1,6 +1,6 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import NavBar from "./components/NavBar"
+import NavBar from "./components/NavBar/NavBar"
 import LoginView from "./Views/LoginView"
 import CreateAccountView from "./Views/CreateAccountView"
 import HomeView from "./Views/HomeView"

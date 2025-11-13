@@ -12,7 +12,7 @@ const UserProfileCard = ({ user }) => {
     }
 
     try {
-      const response = await fetch(`${API_URL}/follow/${user.id}`, {
+      const response = await fetch(`${API_URL}/users/follow/${user.id}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

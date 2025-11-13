@@ -1,0 +1,139 @@
+/* === BASE RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* === VARIABLES === */
+:root {
+  --color-primary: #14344c;     /* Deep navy blue */
+  --color-secondary: #7a9f7c;   /* Sage green */
+  --color-accent: #e48b81;      /* Coral-peach */
+  --color-background: #fcead7;  /* Warm cream */
+  --color-text: #14344c;
+  --color-muted: #7c8ca4;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.06);
+  --transition: 0.2s ease;
+}
+
+/* === CONTAINER === */
+.home-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+/* === GREETING === */
+.home-greeting {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* === BUTTONS === */
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.home-button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition), transform 0.1s ease;
+  color: #fff;
+}
+
+.logout-button {
+  background-color: var(--color-accent);
+}
+.logout-button:hover {
+  background-color: #d37b73;
+}
+
+.submit-button {
+  background-color: var(--color-primary);
+}
+.submit-button:hover {
+  background-color: var(--color-secondary);
+}
+
+.search-button {
+  background-color: var(--color-secondary);
+}
+.search-button:hover {
+  background-color: #6c8c6e;
+}
+
+.profile-button {
+  background-color: #7c8ca4;
+}
+.profile-button:hover {
+  background-color: var(--color-primary);
+}
+
+.users-button {
+  background-color: var(--color-accent);
+}
+.users-button:hover {
+  background-color: #d37b73;
+}
+
+/* === SECTIONS === */
+.home-section {
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.section-message {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* === CARDS === */
+.following-card,
+.recipe-card,
+.saved-card {
+  margin-bottom: 1rem;
+}
+
+/* Optional: layout recipe cards side by side on larger screens */
+.my-recipes-section,
+.saved-recipes-section,
+.following-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Make each card flexible */
+.recipe-card,
+.following-card {
+  flex: 1 1 calc(33% - 1rem);
+  min-width: 250px;
+}
+
+/* Loading */
+.home-view > div {
+  text-align: center;
+}

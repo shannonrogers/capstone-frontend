@@ -1,0 +1,162 @@
+/* recipedetailview.css
+
+/* Root color scheme */
+:root {
+  --color-primary: #14344c;     /* Deep navy blue */
+  --color-secondary: #83ac85fd; /* Sage green */
+  --color-neutral: #7c8ca4;     /* Cool gray-blue */
+  --color-accent: #e08278;      /* Coral-peach */
+  --color-background: #fff3e6;  /* Warm cream */
+  --color-text: #14344c;
+  --color-muted: #7c8ca4;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --transition: 0.3s ease;
+}
+
+/* Main card container */
+.recipe-detail {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--color-background);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: var(--color-text);
+  font-family: 'Arial', sans-serif;
+}
+
+/* Recipe title */
+.recipe-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+/* Recipe image */
+.recipe-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Metadata */
+.recipe-meta {
+  font-size: 1rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Section headers */
+.section-title {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Ingredients list */
+.ingredients-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.ingredient-item {
+  margin-bottom: 0.3rem;
+  color: var(--color-text);
+}
+
+/* Instructions */
+.recipe-instructions {
+  white-space: pre-wrap;
+  color: var(--color-text);
+}
+
+/* Buttons container */
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Buttons */
+button {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Primary button (Edit) */
+.btn-primary {
+  background-color: var(--color-secondary);
+  color: var(--color-background);
+}
+
+.btn-primary:hover {
+  background-color: #6da270; /* darker sage green */
+}
+
+/* Accent button (Delete) */
+.btn-accent {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+.btn-accent:hover {
+  background-color: #c76b66; /* darker coral-peach */
+}
+
+/* Secondary button (Save) */
+.btn-secondary {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+.btn-secondary:hover {
+  background-color: #0f2b3f; /* darker navy */
+}
+
+/* Light button (Back) */
+.btn-light {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-neutral);
+  color: var(--color-primary);
+}
+
+.btn-light:hover {
+  background-color: var(--color-neutral);
+  color: var(--color-background);
+}
+
+/* Messages */
+.message {
+  text-align: center;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .recipe-actions {
+    flex-direction: column;
+  }
+
+  .recipe-image {
+    max-height: 300px;
+  }
+} */

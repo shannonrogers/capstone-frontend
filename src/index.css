@@ -1,0 +1,233 @@
+/* === RESET & BASE === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: var(--color-text)
+}
+
+/* === COLOR VARIABLES === */
+:root {
+  --color-primary: #14344c;     /* Deep navy blue */
+  --color-secondary: #83ac85fd;   /* Sage green */
+  --color-neutral: #7c8ca4;     /* Cool gray-blue */
+  --color-accent: #e08278;      /* Coral-peach */
+  --color-background: #fff3e6;  /* Warm cream */
+  --color-text: #14344c;
+  --color-muted: #7c8ca4;
+
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --transition: 0.2s ease;
+}
+
+/* === BASE TYPOGRAPHY === */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* === LAYOUT === */
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4, h5 {
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+p {
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+}
+
+/* === LINKS === */
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* === BUTTONS === */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+  font-size: 1rem;
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  transition: background-color var(--transition), transform 0.1s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  color: var(--color-accent);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Button Variants */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-neutral);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #6c8c6e;
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background-color: #d37b73;
+}
+
+.btn-light {
+  background-color: #fff;
+  border: 1px solid var(--color-neutral);
+  color: var(--color-primary);
+}
+
+.btn-light:hover {
+  background-color: var(--color-background);
+}
+
+/* === FORMS === */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+input, textarea, select {
+
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-neutral);
+  border-radius: var(--radius);
+  background-color: #fff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(122, 159, 124, 0.2);
+}
+
+/* === IMAGES === */
+img {
+  max-width: 100%;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* === NAVBAR === */
+header {
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  color: var(--color-primary);
+}
+
+header nav {
+  display: flex;
+  gap: 1rem;
+}
+
+header nav a {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+header nav a:hover {
+  color: var(--color-secondary);
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #fff;
+  color: var(--color-muted);
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* === UTILITIES === */
+.text-center {
+  text-align: center;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}

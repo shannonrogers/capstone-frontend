@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth, API_URL } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import RecipeCard from '../components/RecipeCard/RecipeCard';
+import '../components/styles/HomeView.css'
 
 const HomeView = () => {
   const { user, token, logout } = useAuth();
@@ -73,41 +74,52 @@ const HomeView = () => {
   if (loading) return <div>Loading...</div>;
 
   return (
-    <div>
-        <h2>Welcome back, {user.first_name}</h2>
-        
-        <button onClick={handleLogout}>Logout</button>
-        <button onClick={() => navigate('/submit')}>Submit a New Recipe</button>
-        <button onClick={() => navigate('/search')}>Search Recipes</button>
-        <button onClick={() => navigate('/profile')}>Update/Delete Profile</button>
-        <button onClick={() => navigate('/users/profiles')}>Search Users</button>
-
-      <h3>Following</h3>
-      {following.length === 0 ? (
-        <p>No following users found.</p>
-      ) : (
-        following.map((user) => <UserProfilesCard key={user.id} user={user} />)
-      )}
-
-      <h3>My Recipes</h3>
-      {myRecipes.length === 0 ? (
-        <p>No recipes found.</p>
-      ) : (
-        myRecipes.map((recipe) => <RecipeCard key={`local-${recipe.id}`} recipe={recipe} />)
-      )}
-
-      <h3>Saved Recipes</h3>
-      {savedRecipes.length === 0 ? (
-        <p>No saved recipes found.</p>
-      ) : (
-        savedRecipes.map((recipe) => <RecipeCard key={`saved-${recipe.id}`} recipe={recipe} />)
-      )}
-      
-
-      
+  <div className="home-view">
+    <h2 className="home-greeting">Welcome back, {user.first_name}</h2>
+    
+    <div className="home-actions">
+      <button onClick={handleLogout} className="home-button logout-button">Logout</button>
+      <button onClick={() => navigate('/submit')} className="home-button submit-button">Submit a New Recipe</button>
+      <button onClick={() => navigate('/search')} className="home-button search-button">Search Recipes</button>
+      <button onClick={() => navigate('/profile')} className="home-button profile-button">Update/Delete Profile</button>
+      <button onClick={() => navigate('/users/profiles')} className="home-button users-button">Search Users</button>
     </div>
-  );
-};
+
+    <div className="home-section following-section">
+      <h3 className="section-title">Following</h3>
+      {following.length === 0 ? (
+        <p className="section-message">No following users found.</p>
+      ) : (
+        following.map((user) => (
+          <UserProfilesCard key={user.id} user={user} className="following-card" />
+        ))
+      )}
+    </div>
+
+    <div className="home-section my-recipes-section">
+      <h3 className="section-title">My Recipes</h3>
+      {myRecipes.length === 0 ? (
+        <p className="section-message">No recipes found.</p>
+      ) : (
+        myRecipes.map((recipe) => (
+          <RecipeCard key={`local-${recipe.id}`} recipe={recipe} className="recipe-card" />
+        ))
+      )}
+    </div>
+
+    <div className="home-section saved-recipes-section">
+      <h3 className="section-title">Saved Recipes</h3>
+      {savedRecipes.length === 0 ? (
+        <p className="section-message">No saved recipes found.</p>
+      ) : (
+        savedRecipes.map((recipe) => (
+          <RecipeCard key={`saved-${recipe.id}`} recipe={recipe} className="recipe-card saved-card" />
+        ))
+      )}
+    </div>
+  </div>
+);
+}
 
 export default HomeView;
 
