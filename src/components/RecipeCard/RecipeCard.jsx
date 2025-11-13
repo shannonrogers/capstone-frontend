@@ -29,7 +29,6 @@ const RecipeCard = ({ recipe }) => {
       <p>Servings: {recipe.servings}</p>
       <p>Cuisine: {recipe.cuisine}</p>
       <p>Ingredients: {ingredientsArray.map(i => `${i.quantity} ${i.unit} ${i.name}`).join(', ')}</p>
-      <p>Instructions: {recipe.instructions}</p>
       <p>Notes: {recipe.notes}</p>
     </div>
   )

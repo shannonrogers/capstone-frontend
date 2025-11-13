@@ -90,67 +90,57 @@ const RecipeDetailView = () => {
   };
 
   // ✅ Handle save from MealDB
-  const handleSave = async () => {
+ const handleSave = async () => {
   if (!user || !token) {
     setMessage('You must be logged in to save a recipe.');
     return;
   }
 
   try {
-    // Only do this if the recipe is from MealDB
-    if (source === 'mealdb') {
-      const formData = new FormData();
-      formData.append('name', recipe.name);
-      formData.append('servings', recipe.servings ? String(recipe.servings) : '1');
-      formData.append('cuisine', recipe.cuisine || '');
-      formData.append('ingredients', JSON.stringify(recipe.ingredients));
-      formData.append('instructions', recipe.instructions || '');
-      formData.append('notes', recipe.notes || '');
-      formData.append('is_public', 'true');
+    // Prepare FormData for MealDB recipe
+    const formData = new FormData();
+    formData.append('name', recipe.name);
+    formData.append('servings', recipe.servings ? String(recipe.servings) : '1');
+    formData.append('cuisine', recipe.cuisine || '');
+    formData.append('ingredients', JSON.stringify(recipe.ingredients));
+    formData.append('instructions', recipe.instructions || '');
+    formData.append('notes', recipe.notes || '');
+    formData.append('source', 'mealdb'); // important for backend to know it's MealDB
 
-      console.log('FormData prepared (no image):');
-      for (let [key, value] of formData.entries()) {
-        console.log(key, value);
-      }
-
-      // Create recipe in backend
-      const createRes = await fetch(`${API_URL}/recipes`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`, // **no Content-Type needed**
-        },
-        body: formData,
-      });
-
-      if (!createRes.ok) {
-        const errData = await createRes.json();
-        throw new Error(errData.error || 'Failed to save MealDB recipe locally.');
-      }
-
-      const createdRecipe = await createRes.json();
-      setLocalRecipeId(createdRecipe.id); // store the new local recipe ID
-
-      // Add to saved-recipes
-      const saveRes = await fetch(`${API_URL}/saved-recipes/${createdRecipe.id}`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      if (!saveRes.ok) {
-        const errData = await saveRes.json();
-        throw new Error(errData.error || errData.message || 'Failed to save recipe to your collection.');
-      }
-
-      setMessage('MealDB recipe saved successfully without image!');
+    // Include image if present
+    if (recipe.image) {
+      // recipe.image should be a File or Blob object
+      formData.append('image', recipe.image);
     }
+
+    console.log('FormData prepared for saving:');
+    for (let [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
+
+    // Save the recipe to backend (creates SavedRecipe directly with source)
+    const res = await fetch(`${API_URL}/saved-recipes`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`, // no Content-Type header for FormData
+      },
+      body: formData,
+    });
+
+    if (!res.ok) {
+      const errData = await res.json();
+      throw new Error(errData.error || errData.message || 'Failed to save recipe.');
+    }
+
+    const savedRecipe = await res.json();
+    setMessage('MealDB recipe saved successfully!');
+    console.log('Saved recipe:', savedRecipe);
+
   } catch (error) {
     console.error(error);
     setMessage(error.message);
   }
 };
-
   // ✅ Guard UI
   if (message && !recipe) return <p>{message}</p>;
   if (!recipe) return <p>Loading...</p>;
