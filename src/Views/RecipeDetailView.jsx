@@ -1,75 +1,33 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { API_URL, useAuth } from '../contexts/AuthContext'; // adjust path if needed
 
-const RecipeDetailView = () => {
+const RecipeDetailView = (props) => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const location = useLocation();
   const { token, user } = useAuth();
-  const [localRecipeId, setLocalRecipeId] = useState(null);
-
-
-  const queryParams = new URLSearchParams(location.search);
-  const source = queryParams.get('source') || 'local';
-  
+  const { source } = props
   const [recipe, setRecipe] = useState(null);
   const [message, setMessage] = useState('');
 
-  // ✅ Fetch recipe
-  useEffect(() => {
-    const fetchRecipe = async () => {
-      try {
-        setMessage('Loading recipe...');
 
-        if (source === 'local') {
-          const res = await fetch(`${API_URL}/recipes/${id}`, {
-            headers: { Authorization: `Bearer ${token}` },
-          });
-          if (!res.ok) throw new Error('Failed to fetch recipe.');
-          const data = await res.json();
-          setRecipe(data);
 
-        } else if (source === 'mealdb') {
-          const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
-          if (!res.ok) throw new Error('Failed to fetch recipe from TheMealDB.');
-          const json = await res.json();
+useEffect(() => {
+  const fetchRecipe = async () => {
+    const endpoint = source === "saved"
+      ? `${API_URL}/saved-recipes/${id}`
+      : `${API_URL}/recipes/${id}`;
 
-          if (json.meals && json.meals.length > 0) {
-            const meal = json.meals[0];
-            const mappedRecipe = {
-              id: meal.idMeal,
-              name: meal.strMeal,
-              image: meal.strMealThumb,
-              servings: 1,
-              cuisine: meal.strArea || '',
-              ingredients: Array.from({ length: 20 }, (_, i) => {
-                const name = meal[`strIngredient${i + 1}`];
-                const measure = meal[`strMeasure${i + 1}`];
-                if (name && name.trim()) {
-                  return { name: name.trim(), quantity: measure || '', unit: '' };
-                }
-                return null;
-              }).filter(Boolean),
-              instructions: meal.strInstructions || '',
-              notes: '',
-              user_id: null,
-            };
-            setRecipe(mappedRecipe);
-          } else {
-            throw new Error('Recipe not found on TheMealDB.');
-          }
-        }
+    const res = await fetch(endpoint, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
 
-        setMessage('');
-      } catch (error) {
-        console.error(error);
-        setMessage(error.message || 'Error fetching recipe.');
-      }
-    };
+    const data = await res.json();
+    setRecipe(data);
+  };
 
-    fetchRecipe();
-  }, [id, source, token]);
+  fetchRecipe();
+}, [id, source]);
 
   // ✅ Handle delete
   const handleDelete = async () => {
@@ -110,7 +68,9 @@ const RecipeDetailView = () => {
     // Include image if present
     if (recipe.image) {
       // recipe.image should be a File or Blob object
-      formData.append('image', recipe.image);
+      const response = await fetch(recipe.imageUrl);
+      const blob = await response.blob();
+      formData.append('image', blob, 'recipe.jpg');
     }
 
     console.log('FormData prepared for saving:');

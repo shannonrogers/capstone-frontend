@@ -19,8 +19,7 @@ const RecipeCard = ({ recipe }) => {
     <div className="recipe-card" onClick={() => navigate('/recipes/' + recipe.id)}>
       <h3>{recipe.name}</h3>
       {recipe.image_mimetype && (
-        <img
-          src={`data:${recipe.image_mimetype};base64,${recipe.image}`}
+        <img src={`${API_URL}/recipes/${recipe.id}/image`} alt={recipe.name}
           alt={recipe.name}
           width="200"
           height="200"

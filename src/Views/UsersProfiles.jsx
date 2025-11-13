@@ -27,7 +27,7 @@ const UsersProfiles = () => {
 
   return (
 
-    <div>
+    <div className="users-profiles">
     <h3>Users Profiles</h3>
       {users.length === 0 ? (
         <p>No users found.</p>

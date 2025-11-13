@@ -25,7 +25,8 @@ function App() {
           <Route path='/home' element={<HomeView />} />
           <Route path='/submit' element={<SubmitView />} /> 
           <Route path='/search' element={<RecipeSearchView />} />
-          <Route path='/recipes/:id' element={<RecipeDetailView />} />
+          <Route path="/recipes/:id" element={<RecipeDetailView source="local" />} />
+          <Route path="/saved-recipes/:id" element={<RecipeDetailView source="saved" />} />
           <Route path='/edit/:id' element={<EditView />} />
           <Route path='/profile' element={<UserProfileView />} />
           <Route path='/users/profiles' element={<UsersProfiles />} />
