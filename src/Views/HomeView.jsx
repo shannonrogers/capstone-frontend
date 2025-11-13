@@ -10,7 +10,6 @@ const HomeView = () => {
   const [savedRecipes, setSavedRecipes] = useState([]);
   const [following, setFollowing] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -81,12 +80,13 @@ const HomeView = () => {
         <button onClick={() => navigate('/submit')}>Submit a New Recipe</button>
         <button onClick={() => navigate('/search')}>Search Recipes</button>
         <button onClick={() => navigate('/profile')}>Update/Delete Profile</button>
+        <button onClick={() => navigate('/users/profiles')}>Search Users</button>
 
       <h3>Following</h3>
       {following.length === 0 ? (
         <p>No following users found.</p>
       ) : (
-        following.map(u => <div key={u.id}>{u.first_name} {u.last_name}</div>)
+        following.map((user) => <UserProfilesCard key={user.id} user={user} />)
       )}
 
       <h3>My Recipes</h3>

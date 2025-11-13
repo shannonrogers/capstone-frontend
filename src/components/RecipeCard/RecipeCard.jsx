@@ -20,7 +20,7 @@ const RecipeCard = ({ recipe }) => {
       <h3>{recipe.name}</h3>
       {recipe.image_mimetype && (
         <img
-          src={`${API_URL}/recipes/${recipe.id}/image`}
+          src={`data:${recipe.image_mimetype};base64,${recipe.image}`}
           alt={recipe.name}
           width="200"
           height="200"

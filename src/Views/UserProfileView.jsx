@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react'
 import {API_URL, useAuth} from '../contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
 
-const ProfileView = () => {
+const UserProfileView = () => {
     const {token, user} = useAuth()
     const[profile, setProfile] = useState(null)
     const[message, setMessage] = useState('Loading profile...')
@@ -151,4 +151,4 @@ const ProfileView = () => {
   )
 }
 
-export default ProfileView
+export default UserProfileView

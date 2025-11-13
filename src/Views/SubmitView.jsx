@@ -34,6 +34,16 @@ const SubmitView = () => {
     if (file) setImage(file);
   };
 
+const submittedIngredients = Array.isArray(submittedRecipe?.ingredients)
+  ? submittedRecipe.ingredients
+  : (() => {
+      try {
+        return JSON.parse(submittedRecipe?.ingredients || '[]');
+      } catch {
+        return [];
+      }
+    })();
+
   // --- Submit handler ---
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -198,7 +208,7 @@ const SubmitView = () => {
           )}
           <p><strong>Servings:</strong> {submittedRecipe.servings}</p>
           <p><strong>Cuisine:</strong> {submittedRecipe.cuisine}</p>
-          <p><strong>Ingredients:</strong> {submittedRecipe.ingredients}</p>
+          <p>Ingredients: {submittedIngredients.map(i => `${i.quantity} ${i.unit} ${i.name}`).join(', ')}</p>
           <p><strong>Instructions:</strong> {submittedRecipe.instructions}</p>
           {submittedRecipe.notes && <p><strong>Notes:</strong> {submittedRecipe.notes}</p>}
         </div>

@@ -1,0 +1,51 @@
+.user-card {
+  flex: auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px;
+  max-width: 300px;
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.user-card:hover {
+  transform: scale(1.02);
+}
+
+.user-card img {
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+.user-card h3 {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.user-card p {
+  margin: 4px 0;
+}
+
+.user-card-recipe {
+  margin-top: 8px;
+  border-top: 1px solid #eee;
+  padding-top: 8px;
+}
+
+.recipe-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.recipe-link:hover {
+  text-decoration: underline;
+}

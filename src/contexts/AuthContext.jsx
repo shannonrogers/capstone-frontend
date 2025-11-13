@@ -11,6 +11,10 @@ export const useAuth = () => {
 
 export const API_URL = 'http://127.0.0.1:5000';
 
+
+
+// Example: saving a MealDB recipe when fetched
+
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')) : 'null')
     const [token, setToken] = useState(localStorage.getItem('token') || 'null')
@@ -29,7 +33,8 @@ export const AuthProvider = ({ children }) => {
         })
 
         if (!response.ok) {
-            console.error("Login failed");
+            console.error("Login failed")
+            return false;
             
         }
 
