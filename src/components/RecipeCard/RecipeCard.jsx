@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 const RecipeCard = ({ recipe }) => {
   const navigate = useNavigate();
 
-  const ingredientsArray = (() => {
+const ingredientsArray = (() => {
   if (Array.isArray(recipe.ingredients)) return recipe.ingredients;
   try {
     const parsed = JSON.parse(recipe.ingredients);

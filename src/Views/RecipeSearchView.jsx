@@ -1,12 +1,14 @@
 import React, { useState } from 'react'
 import { API_URL } from '../contexts/AuthContext'
 import '../components/styles/RecipeSearchView.css'
+import { useNavigate } from 'react-router-dom'
 
 const RecipeSearchView = () => {
   const [query, setQuery] = useState('')
   const [localRecipes, setLocalRecipes] = useState([])
   const [mealDbRecipes, setMealDbRecipes] = useState([])
   const [message, setMessage] = useState('')
+  const navigate = useNavigate()
 
   const handleSearch = async (e) => {
     e.preventDefault()
@@ -72,10 +74,12 @@ const RecipeSearchView = () => {
           <ul className="results-list">
             {localRecipes.map((recipe) => (
               <li key={`local-${recipe.id}`} className="result-item">
-                <strong>
-                  <a className="result-link" href={`/recipes/${recipe.id}?source=local`}>
-                    {recipe.name}
-                  </a>
+                <strong
+                  className="result-link"
+                  onClick={() => navigate(`/recipes/${recipe.id}?source=local`)}
+                  style={{ cursor: "pointer", color: "blue" }}
+                >
+                  {recipe.name}
                 </strong>
               </li>
             ))}
@@ -90,10 +94,12 @@ const RecipeSearchView = () => {
           <ul className="results-list">
             {mealDbRecipes.map((meal) => (
               <li key={`mealdb-${meal.idMeal}`} className="result-item">
-                <strong>
-                  <a className="result-link" href={`/recipes/${meal.idMeal}?source=mealdb`}>
-                    {meal.strMeal}
-                  </a>
+                <strong
+                  className="result-link"
+                  onClick={() => navigate(`/recipes/${meal.idMeal}?source=mealdb`)}
+                  style={{ cursor: "pointer", color: "blue" }}
+                >
+                  {meal.strMeal}
                 </strong>
               </li>
             ))}
@@ -101,7 +107,7 @@ const RecipeSearchView = () => {
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default RecipeSearchView
+export default RecipeSearchView;

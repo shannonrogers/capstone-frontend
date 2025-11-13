@@ -88,6 +88,8 @@ const SubmitView = () => {
     }
   };
 
+  
+
   return (
     <div className="submit-view">
       <h2 className="submit-header">Recipe Submission Form</h2>

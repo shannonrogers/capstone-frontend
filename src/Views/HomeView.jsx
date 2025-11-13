@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useAuth, API_URL } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import RecipeCard from '../components/RecipeCard/RecipeCard';
+import UserProfilesCard from '../components/UserProfiles/UserProfilesCard'
+import SavedRecipeCard from '../components/SavedRecipeCard/SavedRecipeCard';
 import '../components/styles/HomeView.css'
 
 const HomeView = () => {
@@ -111,11 +113,10 @@ const HomeView = () => {
       <h3 className="section-title">Saved Recipes</h3>
       {savedRecipes.length === 0 ? (
         <p className="section-message">No saved recipes found.</p>
-      ) : (
-        savedRecipes.map((recipe) => (
-          <RecipeCard key={`saved-${recipe.id}`} recipe={recipe} className="recipe-card saved-card" />
-        ))
-      )}
+      ) : savedRecipes.map(recipe => (
+  <SavedRecipeCard key={recipe.id} savedrecipe={recipe} />
+))
+      }
     </div>
   </div>
 );
