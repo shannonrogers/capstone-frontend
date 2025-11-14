@@ -14,7 +14,7 @@ const RecipeDetailView = () => {
   const [message, setMessage] = useState('');
   const [error, setError] = useState(null);
 
-  //Used AI pretty often on this one to help me get my formatting right.  Mainly with meal db ingredient handling
+  //Used AI pretty often on this one to help me get my formatting right.  Mainly with meal db ingredient handling and images
   useEffect(() => {
   const fetchRecipe = async () => {
     try {
@@ -101,6 +101,7 @@ const RecipeDetailView = () => {
       return;
     }
 
+    //used AI help for the form data handling and image processing
     try {
       const formData = new FormData();
       formData.append('name', recipe.name || recipe.strMeal);
@@ -109,7 +110,8 @@ const RecipeDetailView = () => {
       formData.append('ingredients', recipe.ingredients || '');
       formData.append('instructions', recipe.instructions || recipe.strInstructions || '');
       formData.append('notes', recipe.notes || '');
-      formData.append('source', 'mealdb');
+      formData.append('source', source);
+   
 
       if (recipe.strMealThumb) {
         const response = await fetch(recipe.strMealThumb);
@@ -117,6 +119,16 @@ const RecipeDetailView = () => {
         formData.append('image', blob, 'recipe.jpg');
       }
 
+      if (source === 'local'){
+        const response = await fetch(`${API_URL}/recipes/${recipe.id}/image`);
+        if (!response.ok) throw new Error("Failed to fetch existing image");
+        const arrayBuffer = await response.arrayBuffer();
+        const mime = response.headers.get("content-type") || "image/jpeg";
+        const blob = new Blob([arrayBuffer], { type: mime });
+        formData.append("image", blob, "recipe.jpg");
+
+      }
+        
       const res = await fetch(`${API_URL}/saved-recipes`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
@@ -143,7 +155,7 @@ const RecipeDetailView = () => {
 
   const isOwner = source === 'local' && user && recipe.user_id === user.id;
 
-
+  console.log(recipe);
 
 
 
@@ -151,6 +163,15 @@ const RecipeDetailView = () => {
     <div className="recipe-detail card">
       <h2 className="recipe-title">{recipe.name || recipe.strMeal}</h2>
 
+      {source === 'mealdb' && recipe.strMealThumb && (
+        <img src={recipe.strMealThumb} alt={recipe.strMeal} width="200" height="200" />
+      )}
+      {source === 'saved' && recipe.image_mimetype && (
+        <img src={`${API_URL}/saved-recipes/${recipe.id}/image`} alt={recipe.name} width="200" height="200" />
+      )}
+      {source === 'local' && recipe.image_mimetype && (
+        <img src={`${API_URL}/recipes/${recipe.id}/image`} alt={recipe.name} width="200" height="200" />
+      )}
 
       <p className="recipe-cuisine">
         <strong>Cuisine:</strong> {recipe.cuisine || recipe.strArea}

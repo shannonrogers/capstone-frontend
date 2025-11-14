@@ -10,7 +10,6 @@ const UserProfileView = () => {
   const [message, setMessage] = useState('Loading profile...');
   const [loading, setLoading] = useState(true);
   const [following, setFollowing] = useState([]);
-  const [showForm, setShowForm] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
