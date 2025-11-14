@@ -1,0 +1,3 @@
+I used AI for styles and many many times thorugh out the project to guide me to fix an issue if I wasn't able to get it on my own.  
+
+I really struggled with the backend setup for this.  I started with saved recipes as a junction table and recipes as json.  I ended up changing recipes to form data to accommodate the images and splitting the 

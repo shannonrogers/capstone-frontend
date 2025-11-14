@@ -115,15 +115,13 @@ const UserProfileView = () => {
         <h3 className="text-center">Your Profile</h3>
 
         <div className="button-group text-center">
-          <button className="btn-secondary" onClick={() => setShowForm(!showForm)}>
-            {showForm ? 'Hide Form' : 'Edit Profile'}
-          </button>
+          
           <button className="btn-accent" onClick={handleDelete}>
             Delete Profile
           </button>
         </div>
 
-        {showForm && (
+      
           <form className="profile-form" onSubmit={handleSave}>
             <input
               type="text"
@@ -157,22 +155,11 @@ const UserProfileView = () => {
               Save
             </button>
           </form>
-        )}
+        
 
         {message && <p className="text-center muted">{message}</p>}
 
-        <div className="following-list">
-          <h4>Following</h4>
-          {following.length > 0 ? (
-            <ul>
-              {following.map((f) => (
-                <li key={f.id}>{f.username || `${f.first_name} ${f.last_name}`}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">You’re not following anyone yet.</p>
-          )}
-        </div>
+        
       </div>
     </main>
   );

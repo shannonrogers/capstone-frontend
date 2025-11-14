@@ -1,12 +1,9 @@
-/* recipedetailview.css
-
-/* Root color scheme */
 :root {
-  --color-primary: #14344c;     /* Deep navy blue */
-  --color-secondary: #83ac85fd; /* Sage green */
-  --color-neutral: #7c8ca4;     /* Cool gray-blue */
-  --color-accent: #e08278;      /* Coral-peach */
-  --color-background: #fff3e6;  /* Warm cream */
+  --color-primary: #14344c;
+  --color-secondary: #83ac85fd;
+  --color-neutral: #7c8ca4;
+  --color-accent: #e08278;
+  --color-background: #fff3e6;
   --color-text: #14344c;
   --color-muted: #7c8ca4;
   --radius: 12px;
@@ -14,149 +11,115 @@
   --transition: 0.3s ease;
 }
 
-/* Main card container */
-.recipe-detail {
+/* Main container */
+.recipe-detail.card {
+  background: var(--color-background);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
   max-width: 800px;
   margin: 2rem auto;
-  padding: 2rem;
-  background: var(--color-background);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  color: var(--color-text);
-  font-family: 'Arial', sans-serif;
 }
 
-/* Recipe title */
+/* Title */
 .recipe-title {
-  font-size: 2rem;
-  font-weight: 700;
   color: var(--color-primary);
+  font-size: 2rem;
+  margin-bottom: 1rem;
   text-align: center;
 }
 
-/* Recipe image */
+/* Images */
 .recipe-image {
-  width: 100%;
-  max-height: 400px;
-  object-fit: cover;
+  display: block;
+  margin: 0 auto 1.5rem auto;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  max-width: 280px !important;   /* Shrinks proportionally */
+  height: auto !important;
 }
 
-/* Metadata */
-.recipe-meta {
+/* Text sections */
+.recipe-cuisine,
+.ingredients-text,
+.instructions-text {
   font-size: 1rem;
-  color: var(--color-muted);
-  text-align: center;
+  line-height: 1.6;
+  color: var(--color-text);
 }
 
-/* Section headers */
-.section-title {
-  font-size: 1.5rem;
+/* Headers */
+.ingredients-header,
+.instructions-header {
   color: var(--color-primary);
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-/* Ingredients list */
-.ingredients-list {
-  list-style: disc;
-  padding-left: 1.5rem;
-}
-
-.ingredient-item {
-  margin-bottom: 0.3rem;
-  color: var(--color-text);
-}
-
-/* Instructions */
-.recipe-instructions {
-  white-space: pre-wrap;
-  color: var(--color-text);
-}
-
-/* Buttons container */
-.recipe-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 /* Buttons */
-button {
-  padding: 0.5rem 1.2rem;
-  border: none;
+.btn {
+  padding: 0.5rem 1rem;
   border-radius: var(--radius);
-  font-weight: 600;
+  border: none;
   cursor: pointer;
-  transition: background var(--transition), transform 0.2s;
+  transition: var(--transition);
+  font-weight: bold;
 }
 
-button:hover {
-  transform: translateY(-2px);
-}
-
-/* Primary button (Edit) */
-.btn-primary {
+/* Primary actions */
+.btn-save {
   background-color: var(--color-secondary);
-  color: var(--color-background);
+  color: white;
 }
 
-.btn-primary:hover {
-  background-color: #6da270; /* darker sage green */
+.btn-save:hover {
+  background-color: #6a9270;
 }
 
-/* Accent button (Delete) */
-.btn-accent {
-  background-color: var(--color-accent);
-  color: var(--color-background);
+/* Edit */
+.btn-edit {
+  background: var(--color-neutral);
+  color: white;
 }
 
-.btn-accent:hover {
-  background-color: #c76b66; /* darker coral-peach */
+.btn-edit:hover {
+  background: #65768e;
 }
 
-/* Secondary button (Save) */
-.btn-secondary {
-  background-color: var(--color-primary);
-  color: var(--color-background);
+/* Delete */
+.btn-delete {
+  background: var(--color-accent);
+  color: white;
 }
 
-.btn-secondary:hover {
-  background-color: #0f2b3f; /* darker navy */
+.btn-delete:hover {
+  background: #cc6f65;
 }
 
-/* Light button (Back) */
-.btn-light {
-  background-color: var(--color-background);
-  border: 1px solid var(--color-neutral);
-  color: var(--color-primary);
+/* Back button */
+.btn-back {
+  background: var(--color-primary);
+  color: white;
 }
 
-.btn-light:hover {
-  background-color: var(--color-neutral);
-  color: var(--color-background);
+.btn-back:hover {
+  background: #0f283b;
 }
 
-/* Messages */
+/* Button container */
+.recipe-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Message */
 .message {
-  text-align: center;
+  margin-top: 1rem;
   color: var(--color-accent);
-  font-weight: 500;
+  font-weight: bold;
+  text-align: center;
 }
-
-/* Responsive adjustments */
-@media (max-width: 500px) {
-  .recipe-actions {
-    flex-direction: column;
-  }
-
-  .recipe-image {
-    max-height: 300px;
-  }
-} */

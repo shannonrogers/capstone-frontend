@@ -8,18 +8,21 @@ const EditView = () => {
   const [recipeTitle, setRecipeTitle] = useState('');
   const [servings, setServings] = useState('');
   const [cuisine, setCuisine] = useState('');
-  const [ingredients, setIngredients] = useState([{ name: '', quantity: '', unit: '' }]);
+  const [ingredients, setIngredients] = useState();
   const [instructions, setInstructions] = useState('');
   const [notes, setNotes] = useState('');
   const [image, setImage] = useState(null);
   const [message, setMessage] = useState('');
   const [submittedRecipe, setSubmittedRecipe] = useState(null);
 
+
   const { token } = useAuth();
   const { id } = useParams();
 
-  // Fetch recipe on load
+
 useEffect(() => {
+  if (!id || !token) return;
+
   const fetchRecipe = async () => {
     try {
       const response = await fetch(`${API_URL}/recipes/${id}`, {
@@ -38,50 +41,74 @@ useEffect(() => {
   fetchRecipe();
 }, [id, token]);
 
-  const handleIngredientChange = (index, field, value) => {
-    const newIngredients = [...ingredients];
-    newIngredients[index][field] = value;
-    setIngredients(newIngredients);
-  };
+ 
 
-  const handleAddIngredient = () => setIngredients([...ingredients, { name: '', quantity: '', unit: '' }]);
-  const handleRemoveIngredient = (index) => setIngredients(ingredients.filter((_, i) => i !== index));
-  const handleImageChange = (e) => setImage(e.target.files[0]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const recipeData = {
-        name: recipeTitle,
-        servings: servings ? Number(servings) : undefined,
-        cuisine,
-        ingredients,
-        instructions,
-        notes
-      };
-      try {
-      const response = await fetch(`${API_URL}/recipes/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(recipeData),
-      });
+  const changedData = {};
 
-      if (!response.ok) {
-        const err = await response.json();
-        throw new Error(err.error || 'Recipe update failed');
-      }
+  if (recipeTitle && recipeTitle !== recipe.name) {
+    changedData.name = recipeTitle;
+  }
 
-      const data = await response.json();
-      setSubmittedRecipe(data);
-      setMessage('Recipe updated successfully!');
-    } catch (error) {
-      console.error(error);
-      setMessage(error.message);
+  if (servings && Number(servings) !== recipe.servings) {
+    changedData.servings = Number(servings);
+  }
+
+  if (cuisine && cuisine !== recipe.cuisine) {
+    changedData.cuisine = cuisine;
+  }
+
+  if (ingredients && ingredients !== recipe.ingredients) {
+    changedData.ingredients = ingredients;
+  }
+
+  if (instructions && instructions !== recipe.instructions) {
+    changedData.instructions = instructions;
+  }
+
+  if (notes && notes !== recipe.notes) {
+    changedData.notes = notes;
+  }
+
+  // If nothing changed, skip
+  if (Object.keys(changedData).length === 0) {
+    setMessage("No changes to update.");
+    return;
+  }
+
+  const formData = new FormData();
+
+  
+  for (const key in changedData) {
+    formData.append(key, changedData[key]);
+  }
+
+
+  try {
+    const response = await fetch(`${API_URL}/recipes/${id}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`, // ❗ NO Content-Type — fetch sets boundary automatically
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error || "Recipe update failed");
     }
-  };
+
+    const data = await response.json();
+    setSubmittedRecipe(data);
+    setMessage("Recipe updated successfully!");
+  } catch (error) {
+    console.error(error);
+    setMessage(error.message);
+  }
+};
 
   if (!recipe) return <p>Loading...</p>;
 
@@ -93,6 +120,8 @@ return (
     <div className="current-recipe-card">
       <h3 className="section-title">Current Recipe</h3>
       <p className="recipe-field"><strong>{recipe.name}</strong></p>
+      <p className="recipe-field"><strong>Servings:</strong> {recipe.servings}</p>
+      <p className="recipe-field"><strong>Cuisine:</strong> {recipe.cuisine}</p>
       <p className="recipe-field"><strong>Ingredients:</strong> {Array.isArray(recipe.ingredients) ? recipe.ingredients.map(i => `${i.quantity} ${i.unit} ${i.name}`).join(', ') : recipe.ingredients}</p>
       <p className="recipe-field"><strong>Instructions:</strong> {recipe.instructions}</p>
       <p className="recipe-field"><strong>Notes:</strong> {recipe.notes}</p>
@@ -102,7 +131,7 @@ return (
     <form onSubmit={handleSubmit} className="edit-recipe-form">
       <input
         type="text"
-        placeholder="Recipe Title"
+        placeholder={recipe.name || "Recipe Title"}
         value={recipeTitle}
         onChange={(e) => setRecipeTitle(e.target.value)}
         className="form-input"
@@ -110,7 +139,7 @@ return (
 
       <input
         type="number"
-        placeholder="Servings"
+        placeholder={recipe.servings || ""}
         min={1}
         max={20}
         value={servings}
@@ -123,6 +152,7 @@ return (
         value={cuisine}
         onChange={(e) => setCuisine(e.target.value)}
         className="form-select"
+        placeholder={recipe.cuisine || ""}
       >
         <option value="">-- Select --</option>
         <option value="American">American</option>
@@ -134,53 +164,16 @@ return (
       </select>
 
       <h3 className="section-title">Ingredients</h3>
-      {ingredients.map((ingredient, index) => (
-        <div key={index} className="ingredient-row">
-          <input
-            type="text"
-            placeholder="Ingredient"
-            value={ingredient.name}
-            onChange={(e) => handleIngredientChange(index, 'name', e.target.value)}
-            className="ingredient-input"
-          />
-          <input
-            type="number"
-            placeholder="Quantity"
-            value={ingredient.quantity}
-            onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value)}
-            className="ingredient-input"
-          />
-          <select
-            value={ingredient.unit}
-            onChange={(e) => handleIngredientChange(index, 'unit', e.target.value)}
-            className="ingredient-select"
-          >
-            <option value="">-- Unit --</option>
-            <option value="cups">Cups</option>
-            <option value="tablespoons">Tablespoons</option>
-            <option value="teaspoons">Teaspoons</option>
-            <option value="grams">Grams</option>
-            <option value="ounces">Ounces</option>
-            <option value="pieces">Pieces</option>
-          </select>
-          {ingredients.length > 1 && (
-            <button
-              type="button"
-              onClick={() => handleRemoveIngredient(index)}
-              className="remove-ingredient-button"
-            >
-              Remove
-            </button>
-          )}
-        </div>
-      ))}
-      <button type="button" onClick={handleAddIngredient} className="add-ingredient-button">
-        Add Ingredient
-      </button>
+      <textarea
+        placeholder={recipe.ingredients || "Ingredients..."}
+        value={ingredients}
+        onChange={(e) => setIngredients(e.target.value)}
+        className="form-textarea"
+      />
 
       <h3 className="section-title">Instructions</h3>
       <textarea
-        placeholder="Instructions..."
+        placeholder={recipe.instructions || "Instructions..."}
         value={instructions}
         onChange={(e) => setInstructions(e.target.value)}
         rows={6}

@@ -15,46 +15,19 @@ const SubmitView = () => {
   const [submittedRecipe, setSubmittedRecipe] = useState(null);
   const { token } = useAuth();
 
-  const handleIngredientChange = (index, field, value) => {
-    const newIngredients = [...ingredients];
-    newIngredients[index][field] = value;
-    setIngredients(newIngredients);
-  };
-
-  const handleAddIngredient = () => {
-    setIngredients([...ingredients, { name: '', quantity: '', unit: '' }]);
-  };
-
-  const handleRemoveIngredient = (index) => {
-    const newIngredients = ingredients.filter((_, i) => i !== index);
-    setIngredients(newIngredients);
-  };
-
   const handleImageChange = (event) => {
     const file = event.target.files[0];
     if (file) setImage(file);
   };
 
-  const submittedIngredients = Array.isArray(submittedRecipe?.ingredients)
-    ? submittedRecipe.ingredients
-    : (() => {
-        try {
-          return JSON.parse(submittedRecipe?.ingredients || '[]');
-        } catch {
-          return [];
-        }
-      })();
-
   const handleSubmit = async (event) => {
     event.preventDefault();
-
-    const ingredientsData = JSON.stringify(ingredients);
 
     const formData = new FormData();
     formData.append('name', recipeTitle);
     formData.append('servings', servings ? Number(servings) : '');
     formData.append('cuisine', cuisine);
-    formData.append('ingredients', ingredientsData);
+    formData.append('ingredients', ingredients);
     formData.append('instructions', instructions);
     formData.append('notes', notes);
     if (image) formData.append('image', image);
@@ -78,7 +51,7 @@ const SubmitView = () => {
       setRecipeTitle('');
       setServings('');
       setCuisine('');
-      setIngredients([{ name: '', quantity: '', unit: '' }]);
+      setIngredients('');
       setInstructions('');
       setNotes('');
       setImage(null);
@@ -131,55 +104,15 @@ const SubmitView = () => {
         </select>
 
         <h3 className="section-header">Ingredients</h3>
-        {ingredients.map((ingredient, index) => (
-          <div key={index} className="ingredient-group">
-            <input
-              className="form-input"
-              type="text"
-              placeholder="Ingredient"
-              value={ingredient.name}
-              onChange={(e) => handleIngredientChange(index, 'name', e.target.value)}
-              required
-            />
-            <input
-              className="form-input"
-              type="number"
-              placeholder="Quantity"
-              value={ingredient.quantity}
-              onChange={(e) => handleIngredientChange(index, 'quantity', e.target.value)}
-              required
-            />
-            <select
-              className="form-select"
-              value={ingredient.unit}
-              onChange={(e) => handleIngredientChange(index, 'unit', e.target.value)}
-              required
-            >
-              <option value="">-- Unit --</option>
-              <option value="cups">Cups</option>
-              <option value="Tbs">Tbs</option>
-              <option value="tsp">tsp</option>
-              <option value="g">g</option>
-              <option value="oz">oz</option>
-              <option value="pieces">Pieces</option>
-              <option value="lbs">Lbs</option>
-              <option value=""> </option>
-            </select>
-            {ingredients.length > 1 && (
-              <button
-                type="button"
-                className="remove-btn"
-                onClick={() => handleRemoveIngredient(index)}
-              >
-                Remove
-              </button>
-            )}
-          </div>
-        ))}
-
-        <button type="button" className="add-btn" onClick={handleAddIngredient}>
-          Add Ingredient
-        </button>
+         <textarea
+          className="form-textarea"
+          placeholder="Write full ingredients here..."
+          value={ingredients}
+          onChange={(e) => setIngredients(e.target.value)}
+          rows={6}
+          required
+        />
+        
 
         <h3 className="section-header">Instructions</h3>
         <textarea
@@ -239,12 +172,7 @@ const SubmitView = () => {
           )}
           <p><strong>Servings:</strong> {submittedRecipe.servings}</p>
           <p><strong>Cuisine:</strong> {submittedRecipe.cuisine}</p>
-          <p>
-            Ingredients:{' '}
-            {submittedIngredients
-              .map((i) => `${i.quantity} ${i.unit} ${i.name}`)
-              .join(', ')}
-          </p>
+          <p><strong>Ingredients:</strong> {submittedRecipe.ingredients}</p>
           <p><strong>Instructions:</strong> {submittedRecipe.instructions}</p>
           {submittedRecipe.notes && (
             <p><strong>Notes:</strong> {submittedRecipe.notes}</p>

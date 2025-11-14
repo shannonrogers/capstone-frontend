@@ -10,50 +10,73 @@ const RecipeDetailView = () => {
 
   const queryParams = new URLSearchParams(location.search);
   const source = queryParams.get('source') || 'local';
-
   const [recipe, setRecipe] = useState(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState(null);
 
-  // ✅ Fetch recipe
+  //Used AI pretty often on this one to help me get my formatting right.  Mainly with meal db ingredient handling
   useEffect(() => {
-    const fetchRecipe = async () => {
-      try {
-        let response;
+  const fetchRecipe = async () => {
+    try {
+      let response;
 
-        if (source === 'local') {
-          response = await fetch(`${API_URL}/recipes/${id}`, {
-            headers: { Authorization: `Bearer ${token}` }
-          });
-        } else if (source === 'saved') {
-          response = await fetch(`${API_URL}/saved-recipes/${id}`,  {
-            headers: { Authorization: `Bearer ${token}` }
-          });
-        } else if (source === 'mealdb') {
-          response = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
-        } else {
-          throw new Error(`Unknown source: ${source}`);
-        }
+      if (source === 'local') {
+        response = await fetch(`${API_URL}/recipes/${id}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
 
         if (!response.ok) throw new Error('Failed to fetch recipe data');
-        const data = await response.json();
 
-        if (source === 'mealdb') {
-          setRecipe(data.meals ? data.meals[0] : null);
-        } else {
-          setRecipe(data);
+        const data = await response.json();
+        setRecipe(data);
+        return;
+      } if (source === 'saved') {
+        response = await fetch(`${API_URL}/saved-recipes/${id}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error('Failed to fetch recipe data');
+
+        const data = await response.json();
+        setRecipe(data);
+        return;
+      } if (source === 'mealdb') {
+        response = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`);
+
+        if (!response.ok) throw new Error('Failed to fetch recipe data');
+
+        const data = await response.json();
+        const meal = data.meals ? data.meals[0] : null;
+
+        const ingList = []
+        for (let i = 1; i <= 20; i++) {
+          const ingredient = meal[`strIngredient${i}`];
+          const meas = meal[`strMeasure${i}`];
+
+          if (ingredient && ingredient.trim()) {
+            const combined = meas ? `${meas.trim()} ${ingredient.trim()}` : ingredient.trim();
+            ingList.push(combined);
+          }
         }
 
-      } catch (err) {
-        console.error(err);
-        setError(err.message);
-      }
-    };
+        const combinedIngredients = ingList.join(', ');
+        setRecipe({
+          ...meal, ingredients: combinedIngredients})
 
-    fetchRecipe();
-  }, [id, source]);
+          return
+        }
 
-  // ✅ Handle delete
+        throw new Error('Failed to fetch recipe data');
+
+    } catch (error) {
+      setError(error.message);
+    }
+  };
+
+  fetchRecipe();
+}, [id, source, token]);
+
+
   const handleDelete = async () => {
     if (!window.confirm('Are you sure you want to delete this recipe?')) return;
 
@@ -71,7 +94,7 @@ const RecipeDetailView = () => {
     }
   };
 
-  // ✅ Handle save (for MealDB recipes)
+  
   const handleSave = async () => {
     if (!user || !token) {
       setMessage('You must be logged in to save a recipe.');
@@ -83,7 +106,7 @@ const RecipeDetailView = () => {
       formData.append('name', recipe.name || recipe.strMeal);
       formData.append('servings', recipe.servings ? String(recipe.servings) : '1');
       formData.append('cuisine', recipe.cuisine || recipe.strArea || '');
-      formData.append('ingredients', JSON.stringify(recipe.ingredients || []));
+      formData.append('ingredients', recipe.ingredients || '');
       formData.append('instructions', recipe.instructions || recipe.strInstructions || '');
       formData.append('notes', recipe.notes || '');
       formData.append('source', 'mealdb');
@@ -106,7 +129,7 @@ const RecipeDetailView = () => {
       }
 
       const savedRecipe = await res.json();
-      setMessage('MealDB recipe saved successfully!');
+      setMessage('Recipe saved successfully!');
       console.log('Saved recipe:', savedRecipe);
     } catch (error) {
       console.error(error);
@@ -114,69 +137,52 @@ const RecipeDetailView = () => {
     }
   };
 
-  // ✅ Guard UI
+
   if (error) return <p>Error: {error}</p>;
   if (!recipe) return <p>Loading...</p>;
 
-  // Normalize ingredients array
-  const ingredientsArray = Array.isArray(recipe.ingredients)
-    ? recipe.ingredients
-    : (() => {
-        try {
-          return JSON.parse(recipe.ingredients);
-        } catch {
-          return [];
-        }
-      })();
-
   const isOwner = source === 'local' && user && recipe.user_id === user.id;
 
+
+
+
+
   return (
-    <div className="recipe-detail">
-      <h2>{recipe.name || recipe.strMeal}</h2>
+    <div className="recipe-detail card">
+      <h2 className="recipe-title">{recipe.name || recipe.strMeal}</h2>
 
-       {recipe.image && recipe.image_mimetype ? (
-    <img
-      src={`${API_URL}/recipes/${recipe.id}/image`}
-      alt={recipe.name || recipe.strMeal}
-      width="200"
-      height="200"
-    />
-      ) : recipe.strMealThumb ? (
-        <img src={recipe.strMealThumb} alt={recipe.strMeal} className="recipe-image" />
-      ) : null}
 
-      <p><strong>Cuisine:</strong> {recipe.cuisine || recipe.strArea}</p>
+      <p className="recipe-cuisine">
+        <strong>Cuisine:</strong> {recipe.cuisine || recipe.strArea}
+      </p>
 
-      <h4>Ingredients</h4>
-      <ul>
-        {ingredientsArray.map((ing, i) => (
-          <li key={i}>
-            {ing.quantity} {ing.unit} {ing.name}
-          </li>
-        ))}
-      </ul>
+      <h4 className="ingredients-header">Ingredients</h4>
+      <p className="ingredients-text">{(recipe.ingredients)}</p>
 
-      <h4>Instructions</h4>
-      <p>{recipe.instructions || recipe.strInstructions}</p>
+      <h4 className="instructions-header">Instructions</h4>
+      <p className="instructions-text">
+        {recipe.instructions || recipe.strInstructions}
+      </p>
 
       <div className="recipe-actions">
         {isOwner && (
           <>
-            <button onClick={() => navigate(`/edit/${recipe.id}`)}>Edit</button>
-            <button onClick={handleDelete}>Delete</button>
+            <button className="btn btn-edit" onClick={() => navigate(`/edit/${recipe.id}`)}>Edit</button>
+            <button className="btn btn-delete" onClick={handleDelete}>Delete</button>
           </>
         )}
 
-        {source === 'mealdb' && (
-          <button onClick={handleSave}>Save to My Recipes</button>
-        )}
+        <button className="btn btn-save" onClick={handleSave}>
+          Save to My Recipes
+        </button>
 
-        <button onClick={() => navigate(-1)}>Back</button>
+        <button className="btn btn-back" onClick={() => navigate(-1)}>
+          Back
+        </button>
       </div>
 
       {message && <p className="message">{message}</p>}
-    </div>
+</div>
   );
 };
 
